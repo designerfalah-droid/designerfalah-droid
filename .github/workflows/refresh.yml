@@ -1,0 +1,18 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 18 * * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 render.py
+      - run: |
+          git add README.md *.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh public profile stats"
+          git push

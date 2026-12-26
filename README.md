@@ -1,16 +1,20 @@
-## Hi there 👋
+[![Rafa Falah Labib — Open the interactive skyline](banner.svg)](https://designerfalah-droid.github.io/designerfalah-droid/)
 
-<!--
-**designerfalah-droid/designerfalah-droid** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+[**Play with the skyline ↗**](https://designerfalah-droid.github.io/designerfalah-droid/) · Move your cursor to switch between portraits.
 
-Here are some ideas to get you started:
+<details open>
+<summary>Recent activity</summary>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+![Recent repository activity](log.svg)
+
+</details>
+
+![GitHub stats and languages by bytes](stats.svg)
+
+![Contribution calendar](calendar.svg)
+
+![Selected projects](projects.svg)
+
+<a href="https://github.com/designerfalah-droid/Tugas-portofolio"><img src="portfolio.svg" width="49%" alt="Developer Portfolio"></a> <a href="https://github.com/designerfalah-droid/CodingCamp-27July26-Rafa-Falah-Labib"><img src="life.svg" width="49%" alt="Life Dashboard"></a>
+
+[![View all repositories](footer.svg)](https://github.com/designerfalah-droid?tab=repositories)
