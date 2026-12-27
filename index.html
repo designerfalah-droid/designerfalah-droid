@@ -2,38 +2,39 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rafa Falah Labib • Neon City</title>
+<title>Rafa Falah Labib • Electric Blue</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#030712 radial-gradient(ellipse at top,#10234a,transparent 660px) no-repeat;color:#d7edff;font:15px/1.5 ui-monospace,Consolas,monospace}
-main{width:min(94%,960px);margin:24px auto 64px;display:grid;gap:14px}
+body{margin:0;background:#0d1117;color:#d7edff;font:15px/1.5 ui-monospace,Consolas,monospace}
+main{width:min(96%,900px);margin:18px auto 40px;display:grid;gap:10px}
 nav,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav a,button{font:inherit;color:#65deff;text-decoration:none}
 nav a:hover{color:white}
 button{cursor:pointer;border:1px solid #274675;border-radius:7px;padding:5px 13px;background:#09172f}
 button[aria-pressed=true]{background:#69e7ff;color:#070e21;border-color:#69e7ff}
 aside{font-size:14px;color:#b6c8e4}
-article{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-img,svg{display:block;width:100%;height:auto}
-#city{cursor:crosshair;position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;isolation:isolate}
+article{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}img,svg{display:block;width:100%;height:auto}
+#city{cursor:crosshair;position:relative;overflow:hidden;border-radius:9px;touch-action:pan-y;isolation:isolate}
 #city:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #67e5ff;outline-offset:4px}
 #city:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(110px circle at var(--x,-200px) var(--y,-200px),#59daff38,transparent);mix-blend-mode:screen}
 #city i{position:absolute;pointer-events:none;width:5px;height:5px;background:#78ecff;box-shadow:0 0 10px #3ef;animation:trail .6s steps(8) forwards}
 @keyframes trail{to{opacity:0;transform:translate(var(--drift),-28px) scale(.25)}}
-.card{position:relative;overflow:hidden;display:block;border-radius:14px;transition:transform .16s ease-out}
+.card{position:relative;overflow:hidden;display:block;border-radius:9px;transition:transform .16s ease-out}
 .card:hover{box-shadow:0 0 0 1px #66dcff;transform:perspective(750px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .card:hover:after{content:'';position:absolute;inset:0;background:radial-gradient(175px circle at var(--x) var(--y),#88dfff30,transparent);pointer-events:none}
 @media(max-width:580px){article{grid-template-columns:1fr}main{gap:9px;margin-top:12px}aside,nav{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}#city i{display:none}}
 </style>
 <main>
-<nav><a href="https://github.com/designerfalah-droid">← @designerfalah-droid</a><span>NEON CITY</span></nav>
-<div tabindex="0" id="city" role="slider" aria-label="Pixel portrait reveal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><img src="banner.svg" alt="Rafa Falah Labib"></div>
-<aside><span>Move across the skyline or drag to reveal pixels.</span><div>
+<nav><a href="https://github.com/designerfalah-droid">← @designerfalah-droid</a><span>~/profile</span></nav>
+<div tabindex="0" id="city" role="slider" aria-label="Pixel portrait reveal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><img src="banner.svg" alt="Rafa Falah Labib"></div>
+<aside><span>Drag across the portrait to reveal pixels.</span><div>
 <button data-mode="auto" aria-pressed="true">Auto</button>
 <button data-mode="hd" aria-pressed="false">HD</button>
 <button data-mode="pixel" aria-pressed="false">Pixel</button></div></aside>
 <img src="log.svg" alt="Recent repository activity">
+<img src="stack.svg" alt="Development stack">
 <img src="stats.svg" alt="GitHub stats and language breakdown">
 <img src="calendar.svg" alt="Contribution calendar">
 <img src="projects.svg" alt="Selected projects">
@@ -41,12 +42,15 @@ img,svg{display:block;width:100%;height:auto}
 <a class="card" href="https://github.com/designerfalah-droid/Tugas-portofolio"><img src="portfolio.svg" alt="Developer Portfolio"></a>
 <a class="card" href="https://github.com/designerfalah-droid/CodingCamp-27July26-Rafa-Falah-Labib"><img src="life.svg" alt="Life Dashboard"></a>
 </article>
-<a class="card" href="https://github.com/designerfalah-droid?tab=repositories"><img src="footer.svg" alt="View all repositories"></a>
+<section><a class="card" href="https://github.com/designerfalah-droid"><img src="code.svg" alt="GitHub"></a>
+<a class="card" href="#city"><img src="play.svg" alt="Back to interactive portrait"></a>
+<a class="card" href="https://github.com/designerfalah-droid?tab=repositories"><img src="repos.svg" alt="Repositories"></a></section>
+<img src="footer.svg" alt="Animated push progress">
 </main>
 <script>
 const city=document.querySelector('#city'),buttons=[...document.querySelectorAll('button')];
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let mode='auto',value=0,last=0;
+let mode='auto',value=1,last=0;
 function light(el,e){
  const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');
@@ -64,15 +68,15 @@ async function start(){
   city.replaceChildren(document.importNode(svg,true));
  }
  const hd=city.querySelector('.hi'),pixel=city.querySelector('.bits');
- const effects=city.getAnimations({subtree:true}).filter(a=>/^(hi|bits|emerge|glints|digit|noise)/.test(a.animationName));
+ const effects=city.getAnimations({subtree:true}).filter(a=>/^(hi|bits|diagonal|digit|noise)/.test(a.animationName));
  function reveal(v){
   value=Math.min(1,Math.max(0,v));city.setAttribute('aria-valuenow',Math.round(value*100));
   if(reduced||!effects.length){hd.style.opacity=1-value;pixel.style.opacity=value;return}
-  for(const a of effects){a.pause();a.currentTime=2850+value*1750}
+  for(const a of effects){a.pause();a.currentTime=/^(digit|noise)/.test(a.animationName)?(value===0?0:5300+value*2600):5300+value*2600}
  }
  function resume(){
   if(mode==='auto'){
-   for(const a of effects)a.play();
+   for(const a of effects){if(a.playState==="paused"){a.currentTime=0;a.play()}}
    hd.style.opacity='';pixel.style.opacity='';
   }else reveal(mode==='pixel'?1:0);
  }
@@ -82,14 +86,29 @@ async function start(){
  buttons.forEach(b=>b.onclick=()=>select(b.dataset.mode));
  city.onpointermove=city.onpointerdown=e=>{
   const [x,y,u]=light(city,e);
-  if(mode==='auto')reveal((u-.08)/.84);
+  if(mode==='auto'){if(u<.35)reveal((u-.035)/.25);else if(e.pointerType==='mouse')resume()}
   if(!reduced&&performance.now()-last>36){
    last=performance.now();const p=document.createElement('i');
    p.style.cssText='left:'+x+'px;top:'+y+'px;--drift:'+(Math.random()*22-11)+'px';
    city.append(p);setTimeout(()=>p.remove(),650);
   }
  };
- city.onpointerleave=()=>{city.style.removeProperty('--x');city.style.removeProperty('--y');resume()};
+ city.querySelectorAll('.letter,.random').forEach(node=>{
+ const rect=node.getBoundingClientRect();
+ node.dataset.mid=(rect.left+rect.right)/2;
+});
+city.addEventListener('pointermove',e=>{
+ if(reduced)return;
+ const r=city.getBoundingClientRect();
+ for(const node of city.querySelectorAll('.letter')){
+  const dx=e.clientX-Number(node.dataset.mid);
+  const dy=e.clientY-r.top-r.height*.3;
+  const power=Math.max(0,1-Math.hypot(dx,dy)/85);
+  node.style.transform='translateY('+(-16*power)+'px)';
+ }
+});
+city.addEventListener('pointerleave',()=>city.querySelectorAll('.letter').forEach(n=>n.style.transform=''));
+city.onpointerleave=()=>{city.style.removeProperty('--x');city.style.removeProperty('--y');resume()};
  city.onkeydown=e=>{
   if(e.key==='Escape')select('auto');
   if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -98,6 +117,7 @@ async function start(){
   }
  };
  city.onblur=resume;
+ if(reduced)reveal(1);
 }
 start()
 </script>
